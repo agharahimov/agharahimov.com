@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+
+export async function getStaticPaths() {
+  const items = await getCollection('academic');
+  return items.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const { Content } = await render(item);
+---
+<Article title={item.data.title} description={item.data.description} back={{ href: '/work/#academic-work', label: 'Academic work' }}>
+  <p slot="metadata" class="meta">Ongoing · FH Aachen</p>
+  <Content />
+</Article>

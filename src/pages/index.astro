@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import WorkSections from '../components/WorkSections.astro';
+import ProfileSections from '../components/ProfileSections.astro';
+import { site } from '../site';
+---
+<Base portrait>
+  <section class:list={['intro', site.portrait && 'has-portrait']} aria-labelledby="name">
+    <div>
+      <p class="location"><Icon name="pin" /> {site.location}</p>
+      <h1 id="name">{site.name}</h1>
+      <p class="intro-text">{site.introduction}</p>
+      <ul class="contact-links" role="list" aria-label="Contact and profiles">
+        <li><a href={site.github}>GitHub <span aria-hidden="true">↗</span></a></li>
+        <li><a href={site.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></li>
+        <li><a href={'mailto:' + site.email}>Email</a></li>
+        <li><a href={site.cv} aria-label="CV (PDF)">CV <span aria-hidden="true">↓</span></a></li>
+      </ul>
+    </div>
+    {site.portrait && <ThemeToggle portrait />}
+  </section>
+  <WorkSections />
+  <ProfileSections />
+</Base>

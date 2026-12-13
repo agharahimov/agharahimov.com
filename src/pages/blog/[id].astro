@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Article from '../../layouts/Article.astro';
+import { getPublishedPosts, publicationDate } from '../../content-lists';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+---
+<Article title={data.title} description={data.description} back={{ href: '/blog/', label: 'Blog' }}>
+  <p slot="metadata" class="meta"><time datetime={data.date.toISOString()}>{publicationDate.format(data.date)}</time> · {data.category}</p>
+  {data.cover && <Image slot="cover" class="article-cover" src={data.cover.src} alt={data.cover.alt} width={Math.min(data.cover.src.width, 1400)} />}
+  <Content />
+</Article>

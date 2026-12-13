@@ -1,0 +1,31 @@
+---
+import { getWork } from '../content-lists';
+const { projects, academic } = await getWork();
+---
+<section class="section" aria-labelledby="selected-projects">
+  <h2 id="selected-projects">Selected projects</h2>
+  <ul class="entry-list" role="list">
+    {projects.map(({ id, data }) => (
+      <li class="project-row">
+        <div>
+          <h3><a href={'/projects/' + id + '/'}>{data.title} <span class="internal-arrow" aria-hidden="true">→</span></a></h3>
+          <p>{data.description}</p>
+          <p class="stack">{data.stack.join(' · ')}</p>
+        </div>
+        <a class="source-link" href={data.repository} aria-label={data.title + ' on GitHub'}>GitHub <span aria-hidden="true">↗</span></a>
+      </li>
+    ))}
+  </ul>
+</section>
+<section class="section" aria-labelledby="academic-work">
+  <h2 id="academic-work">Academic work</h2>
+  <p class="section-intro">Areas of ongoing work in my Information Systems master’s at FH Aachen.</p>
+  <ul class="entry-list" role="list">
+    {academic.map(({ id, data }) => (
+      <li class="academic-row">
+        <h3><a href={'/academic/' + id + '/'}>{data.title} <span class="internal-arrow" aria-hidden="true">→</span></a></h3>
+        <p>{data.description}</p>
+      </li>
+    ))}
+  </ul>
+</section>

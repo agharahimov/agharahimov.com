@@ -1,0 +1,109 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { navigation, site } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  reading?: boolean;
+  noindex?: boolean;
+  portrait?: boolean;
+}
+const { title, description = site.description, reading, noindex, portrait } = Astro.props;
+const pageTitle = title ? title + ' | ' + site.name : site.name;
+const path = Astro.url.pathname;
+const canonical = new URL(path, site.url);
+const year = new Date().getUTCFullYear();
+
+function isCurrent(href: string) {
+  return path === href || (href === '/work/' && /^\/(projects|academic)\//.test(path))
+    || (href === '/blog/' && path.startsWith('/blog/'));
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" href="/rss.xml" type="application/rss+xml" title={site.name + ' · Blog'} />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      try {
+        const previous = localStorage.getItem('theme');
+        if (previous === 'light' || previous === 'dark') document.documentElement.dataset.theme = previous;
+      } catch {
+        // CSS follows the system preference when storage is unavailable.
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shell">
+      <header class="site-header">
+        <a class="wordmark" href="/" aria-label={site.name + ' · Home'}>Aghasalim<span>.</span></a>
+        <div class="header-controls">
+          <nav aria-label="Main navigation">
+            {navigation.map((item) => 'icon' in item ? (
+              <a class="icon-control" href={item.href} aria-label={item.label} title={item.label} aria-current={isCurrent(item.href) ? 'page' : undefined}><Icon name={item.icon} /></a>
+            ) : (
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+            ))}
+          </nav>
+          {!(portrait && site.portrait) && <ThemeToggle />}
+        </div>
+      </header>
+      <main id="main" class:list={[reading && 'reading']} tabindex="-1">
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <span>© {year} {site.name}</span>
+        <a href={site.source}><Icon name="github" /> Source code <span aria-hidden="true">↗</span></a>
+      </footer>
+    </div>
+    <script>
+      const root = document.documentElement;
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      const toggles = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+      const currentTheme = () => root.dataset.theme ?? (systemTheme.matches ? 'dark' : 'light');
+
+      function updateToggles() {
+        for (const toggle of toggles) {
+          toggle.setAttribute('aria-pressed', String(currentTheme() === 'dark'));
+        }
+      }
+
+      updateToggles();
+      systemTheme.addEventListener('change', updateToggles);
+      window.addEventListener('storage', (event) => {
+        if (event.key !== 'theme' && event.key !== null) return;
+        if (event.newValue === 'dark' || event.newValue === 'light') root.dataset.theme = event.newValue;
+        else delete root.dataset.theme;
+        updateToggles();
+      });
+
+      for (const toggle of toggles) {
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+          const theme = currentTheme() === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = theme;
+          try {
+            localStorage.setItem('theme', theme);
+          } catch {
+            // The theme still works for the current page.
+          }
+          updateToggles();
+        });
+      }
+    </script>
+  </body>
+</html>

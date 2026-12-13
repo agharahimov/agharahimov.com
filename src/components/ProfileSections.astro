@@ -1,0 +1,26 @@
+---
+import { education, experience } from '../profile';
+---
+<section class="section" aria-labelledby="experience">
+  <h2 id="experience">Professional experience</h2>
+  <ul class="entry-list" role="list">
+    {experience.map(({ organization, title, period, location, description }) => (
+      <li class="profile-row">
+        <div class="profile-heading"><h3>{organization}</h3><p class="meta">{period}</p></div>
+        <p class="profile-role">{title} · {location}</p>
+        <p>{description}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+<section class="section" aria-labelledby="education">
+  <h2 id="education">Education</h2>
+  <ul class="entry-list" role="list">
+    {education.map(({ organization, qualification, period }) => (
+      <li class="profile-row">
+        <div class="profile-heading"><h3>{organization}</h3><p class="meta">{period}</p></div>
+        <p>{qualification}</p>
+      </li>
+    ))}
+  </ul>
+</section>

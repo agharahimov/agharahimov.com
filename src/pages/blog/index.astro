@@ -1,0 +1,52 @@
+---
+import Icon from '../../components/Icon.astro';
+import Base from '../../layouts/Base.astro';
+import { getPublishedPosts, publicationDate } from '../../content-lists';
+import { categories } from '../../site';
+
+const posts = await getPublishedPosts();
+---
+<Base title="Blog" description="Writing by Aghasalim Agharahimov." reading>
+  <header class="page-heading blog-heading">
+    <h1>Blog</h1>
+    <a href="/rss.xml"><Icon name="rss" /> RSS</a>
+  </header>
+  <div class="blog-filters" role="group" aria-label="Filter by category" hidden>
+    {['All posts', ...categories].map((category, index) => (
+      <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-filter={index === 0 ? '' : category}>{category}</button>
+    ))}
+  </div>
+  <ul class="entry-list" id="blog-posts" role="list">
+    {posts.map(({ id, data }) => (
+      <li class="post-row" data-category={data.category}>
+        <p class="meta"><time datetime={data.date.toISOString()}>{publicationDate.format(data.date)}</time> · {data.category}</p>
+        <h2><a href={'/blog/' + id + '/'}>{data.title}</a></h2>
+        <p>{data.description}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="blog-empty" role="status">{posts.length === 0 ? 'No posts published yet' : ''}</p>
+</Base>
+<script>
+  const filters = document.querySelector<HTMLElement>('.blog-filters');
+  const buttons = filters?.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const posts = document.querySelectorAll<HTMLElement>('[data-category]');
+  const status = document.querySelector<HTMLElement>('.blog-empty');
+
+  if (filters && buttons && status) {
+    filters.hidden = false;
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const candidate of buttons) candidate.setAttribute('aria-pressed', String(candidate === button));
+        let count = 0;
+        for (const post of posts) {
+          post.hidden = Boolean(button.dataset.filter && button.dataset.filter !== post.dataset.category);
+          if (!post.hidden) count++;
+        }
+        status.textContent = posts.length === 0
+          ? 'No posts published yet'
+          : count === 0 ? 'No posts in this category' : count + (count === 1 ? ' post' : ' posts');
+      });
+    }
+  }
+</script>

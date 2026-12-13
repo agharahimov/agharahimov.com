@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+<Article title={data.title} description={data.description} back={{ href: '/work/#selected-projects', label: 'Selected projects' }}>
+  <p slot="metadata" class="meta">Project{data.year && ' · ' + data.year}</p>
+  <div slot="links" class="project-detail-links">
+    <p class="stack">{data.stack.join(' · ')}</p>
+    <a href={data.repository}>GitHub <span aria-hidden="true">↗</span></a>
+    {data.demo && <a href={data.demo}>Demonstration <span aria-hidden="true">↗</span></a>}
+  </div>
+  <Content />
+  {data.screenshots.length > 0 && (
+    <section slot="gallery" class="gallery" aria-labelledby="screenshots">
+      <h2 id="screenshots">Screenshots</h2>
+      {data.screenshots.map(({ src, alt, width, height, caption }) => (
+        <figure>
+          <a href={src} aria-label={'Open screenshot: ' + alt}><img {src} {alt} {width} {height} loading="lazy" decoding="async" /></a>
+          {caption && <figcaption>{caption}</figcaption>}
+        </figure>
+      ))}
+    </section>
+  )}
+</Article>
