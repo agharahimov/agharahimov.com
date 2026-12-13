@@ -6,6 +6,26 @@ year: 2026
 stack: [Java, Spring Boot, WebFlux, Kafka, PostgreSQL, Redis, Docker, Grafana]
 repository: https://github.com/agharahimov/yelobank-loan-service
 screenshots:
+  - src: /images/loanflow-customer-dashboard.webp
+    alt: Customer dashboard listing submitted loan applications and their current states
+    width: 1260
+    height: 801
+    caption: Customer dashboard with synthetic applications.
+  - src: /images/loanflow-loan-offer.webp
+    alt: Loan offer showing the amount, interest rate and estimated monthly payment
+    width: 1260
+    height: 801
+    caption: The offer a customer reviews before accepting.
+  - src: /images/loanflow-loan-status-history.webp
+    alt: Active loan application with a timeline of status changes
+    width: 1260
+    height: 801
+    caption: Application details and status history.
+  - src: /images/loanflow-officer-review.webp
+    alt: Loan officer workspace showing a flagged application awaiting a decision
+    width: 1260
+    height: 801
+    caption: Officer review queue and application details.
   - src: /images/loanflow.webp
     alt: Repayment schedule showing monthly installments and remaining principal for a synthetic loan
     width: 1260

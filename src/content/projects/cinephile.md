@@ -12,6 +12,26 @@ screenshots:
     width: 480
     height: 1079
     caption: Custom movie collections in the Android app.
+  - src: /images/cinephile-home.webp
+    alt: Cinephile guest home screen with movie discovery sections
+    width: 480
+    height: 1072
+    caption: Movie discovery in guest mode.
+  - src: /images/cinephile-search.webp
+    alt: Cinephile search interface with movie results
+    width: 480
+    height: 1069
+    caption: Searching the movie catalog.
+  - src: /images/cinephile-quiz.webp
+    alt: Multiple-choice quiz question in the Cinephile Android app
+    width: 480
+    height: 1081
+    caption: A question generated for the movie quiz.
+  - src: /images/cinephile-recommendations.webp
+    alt: Cinephile recommendations displayed as a row of movie posters
+    width: 480
+    height: 438
+    caption: Personalized recommendations.
 ---
 
 ## My contribution

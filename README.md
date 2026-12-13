@@ -26,8 +26,8 @@ Open http://127.0.0.1:4321 for development. The build output is `dist/`. A stati
 | Add a blog category | Add its name to `categories` in `src/site.ts`. The schema and filter controls use that list. |
 | Update experience or education | Edit `src/profile.ts`. |
 | Update navigation, links or contact details | Edit `src/site.ts`. Set `photography.published` to `true` when the external portfolio is ready. |
-| Replace the CV | Replace `public/cv.pdf` with the approved public PDF. Check its text and metadata for personal details before publication. The initial PDF was prepared from the website brief. |
-| Add or replace the portrait | Export your photograph as `public/images/portrait.webp` with transparency preserved. For example, run `cwebp -q 88 -resize 440 0 portrait.png -o public/images/portrait.webp`. Set `site.portrait` to `'/images/portrait.webp'` in `src/site.ts`. The homepage will use it as the theme button. Keep original assets outside the tracked public directory. |
+| Replace the CV | Replace `public/cv.pdf` with the approved public PDF. Check its text and metadata for personal details before publication. |
+| Add or replace the portrait | Export your photograph as `public/images/portrait.webp` with transparency preserved. For example, run `cwebp -q 93 -sharp_yuv -alpha_q 100 -metadata icc -resize 528 0 assets/portrait.png -o public/images/portrait.webp`. Update the image dimensions in `src/components/ThemeToggle.astro` if the new photo has a different aspect ratio. The homepage uses the portrait as the theme button and applies the bottom fade in CSS. Keep original assets in the ignored `assets/` directory. |
 
 Articles support fenced code blocks with a language identifier, standard Markdown tables, `$inline math$` and `$$` display math.
 

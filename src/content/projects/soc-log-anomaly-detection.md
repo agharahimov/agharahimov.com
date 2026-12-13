@@ -10,6 +10,26 @@ screenshots:
     width: 1260
     height: 875
     caption: Dashboard populated with the bundled synthetic logs.
+  - src: /images/soc-normalized-logs.webp
+    alt: Normalized log records in a table with search and filtering controls
+    width: 1260
+    height: 875
+    caption: Exploring the normalized sample logs.
+  - src: /images/soc-alert-comparison.webp
+    alt: Alert list comparing deterministic rule matches and model alerts
+    width: 1260
+    height: 875
+    caption: Rule and model alerts in the same triage view.
+  - src: /images/soc-incident-timeline.webp
+    alt: Chronological view of events associated with a selected alert
+    width: 1260
+    height: 875
+    caption: Timeline for investigating an alert.
+  - src: /images/soc-detection-gaps.webp
+    alt: Comparison of rule matches and the latest model decisions
+    width: 1260
+    height: 875
+    caption: Comparing what the rules and the latest model run flagged.
 ---
 
 ## My contribution

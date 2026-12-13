@@ -1,14 +1,19 @@
 ---
 import Icon from './Icon.astro';
 import { site } from '../site';
+interface Props {
+  portrait?: boolean;
+}
 const { portrait = false } = Astro.props;
 ---
 {portrait && site.portrait ? (
-  <button type="button" class="portrait-toggle" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
-    <img src={site.portrait} alt={site.name} width="190" height="210" />
+  <button type="button" class="portrait-toggle" data-theme-toggle aria-label="Click me to toggle dark mode" aria-pressed="false" disabled>
+    <img src={site.portrait} alt={site.name} aria-hidden="true" width="528" height="792" />
     <span class="portrait-note" aria-hidden="true">
       click me
-      <svg viewBox="0 0 42 23" width="42" height="23" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M40 1c-1 16-20 21-37 14m6-4-7 4 5 6"/></svg>
+      <svg viewBox="0 0 36 28" width="36" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M34 2C31 12 23 19 5 21m6-7-7 7 9 4" />
+      </svg>
     </span>
   </button>
 ) : (

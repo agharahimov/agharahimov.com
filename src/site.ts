@@ -11,8 +11,7 @@ export const site = {
     url: 'https://photo.agharahimov.com',
     published: false,
   },
-  // Set to '/images/portrait.webp' after adding the approved photograph.
-  portrait: null as string | null,
+  portrait: '/images/portrait.webp',
   introduction: 'I’m a Computer Science graduate and M.Sc. Information Systems student at FH Aachen, Germany. My background is in backend development, and I’m currently working on enterprise systems, software integration, digital transformation and data analytics.',
   description: 'Aghasalim Agharahimov, backend developer and Information Systems master’s student at FH Aachen. Projects, academic work and writing.',
 };

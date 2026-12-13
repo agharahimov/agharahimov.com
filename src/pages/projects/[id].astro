@@ -21,12 +21,14 @@ const { Content } = await render(project);
   {data.screenshots.length > 0 && (
     <section slot="gallery" class="gallery" aria-labelledby="screenshots">
       <h2 id="screenshots">Screenshots</h2>
-      {data.screenshots.map(({ src, alt, width, height, caption }) => (
-        <figure>
-          <a href={src} aria-label={'Open screenshot: ' + alt}><img {src} {alt} {width} {height} loading="lazy" decoding="async" /></a>
-          {caption && <figcaption>{caption}</figcaption>}
-        </figure>
-      ))}
+      <div class="gallery-grid">
+        {data.screenshots.map(({ src, alt, width, height, caption }) => (
+          <figure>
+            <a href={src} aria-label={'Open screenshot: ' + alt}><img {src} {alt} {width} {height} loading="lazy" decoding="async" /></a>
+            {caption && <figcaption>{caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
     </section>
   )}
 </Article>
